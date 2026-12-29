@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="ASD-Shop-Page.css">
 <link rel="stylesheet" href="../ASD-Footer/ASD-Footer.css">
 <link rel="stylesheet" href="../ASD-Cart-Drawer/ASD-Cart-Drawer.css">
+<link rel="stylesheet" href="../ASD-Reviews/ASD-Reviews.css">
 </head>
 <body>
 <a class="asd-skip" href="#main">Skip to the page</a>
@@ -131,6 +132,7 @@
     <a class="asd-shopset__photo" href="../ASD-Product-Page/ASD-Product-Page.html?product=sheet-set" data-link="sheet-set" tabindex="-1" aria-hidden="true"><img src="../assets/images/22-set-by-window-1500.webp" srcset="../assets/images/22-set-by-window-640.webp 640w, ../assets/images/22-set-by-window-1500.webp 1500w" sizes="(min-width: 990px) 56vw, 100vw" width="1500" height="1000" fetchpriority="high" alt=""></a>
     <div class="asd-shopset__words">
       <h2 id="set-title">The sheet set</h2>
+      <p class="asd-rating" data-rating data-reviews></p>
       <p>One flat sheet, one fitted sheet and <span data-cases>two pillowcases</span>. Fits mattresses up to 16 inches deep.</p>
       <table class="asd-shopset__prices"><caption class="asd-hidden-text">Sheet set prices for your bed size</caption><tbody data-set-rows>
         <tr><th scope="row">1 set</th><td></td><td>$99</td></tr>
@@ -150,6 +152,7 @@
     </ul>
   </div>
 </section>
+<section class="asd-reviews" data-reviews data-quotes="3" data-title="Why people come back for a second set"></section>
 <section class="asd-shoppieces" aria-labelledby="pieces-title">
   <div class="asd-container">
     <div class="asd-shoppieces__head"><h2 id="pieces-title">Or one piece at a time</h2><p>Same cloth, same 12 colors. If you need both sheets, the set costs a few dollars more and adds the pillowcases.</p></div>
@@ -213,5 +216,7 @@
 <script src="../ASD-Header/ASD-Header.js" defer></script>
 <script src="../ASD-Cart-Drawer/ASD-Cart-Drawer.js" defer></script>
 <script src="ASD-Shop-Page.js" defer></script>
+<script src="../assets/ASD-Reviews-Data.js" defer></script>
+<script src="../ASD-Reviews/ASD-Reviews.js" defer></script>
 </body>
 </html>

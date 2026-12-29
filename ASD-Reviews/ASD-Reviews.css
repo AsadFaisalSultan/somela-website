@@ -1,4 +1,34 @@
-/* Frame for the review app. The app fills [data-reviews-app] and picks up these values. */
+/* Reviews. The review app on Shopify picks up these tokens. */
 .asd-reviews { padding-block: var(--asd-space-8); }
-.asd-reviews h2 { margin-bottom: var(--asd-space-5); }
-.asd-reviews [data-reviews-app] { display: grid; gap: var(--asd-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.asd-reviews h2 { margin-bottom: var(--asd-space-3); }
+.asd-reviews__head { margin-bottom: var(--asd-space-5); }
+.asd-stars { display: inline-flex; gap: 1px; vertical-align: -0.15em; }
+.asd-stars svg { width: 1em; height: 1em; fill: var(--asd-color-primary); }
+.asd-stars svg.is-off { fill: var(--asd-color-border); }
+.asd-rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--asd-space-2); margin: 0 0 var(--asd-space-3); font-size: var(--asd-text-base); }
+.asd-rating a { display: inline-block; padding-block: 10px; }
+.asd-preview-note { margin-top: var(--asd-space-2); font-size: var(--asd-text-sm); opacity: 0.8; }
+.asd-reviews__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--asd-space-7); margin-bottom: var(--asd-space-5); }
+.asd-reviews__score { margin: 0; font: 900 var(--asd-text-4xl)/1 var(--asd-font-heading); color: var(--asd-color-primary); }
+.asd-reviews__summary .asd-stars { font-size: var(--asd-text-xl); }
+.asd-reviews__bars { flex: 1 1 260px; max-width: 440px; }
+.asd-reviews__bars li { display: grid; grid-template-columns: 4em 1fr 3em; gap: var(--asd-space-3); align-items: center; font-size: var(--asd-text-sm); }
+.asd-reviews__bars i { display: block; height: 10px; background: var(--asd-color-surface); }
+.asd-reviews__bars b { display: block; height: 100%; background: var(--asd-color-primary); }
+.asd-reviews__filters { display: flex; flex-wrap: wrap; gap: var(--asd-space-2); margin-bottom: var(--asd-space-5); }
+.asd-reviews__filters button { min-height: 48px; padding: 0 var(--asd-space-4); background: none; border: var(--asd-border-control); border-radius: var(--asd-radius-control); }
+.asd-reviews__filters button[aria-pressed="true"] { background: var(--asd-color-primary); border-color: var(--asd-color-primary); color: var(--asd-color-on-primary); }
+.asd-reviews__list { columns: 3 300px; column-gap: var(--asd-space-5); }
+.asd-review { break-inside: avoid; margin-bottom: var(--asd-space-5); padding-top: var(--asd-space-4); border-top: 2px solid var(--asd-color-primary); }
+.asd-review h3 { margin: var(--asd-space-2) 0; font-size: var(--asd-text-lg); }
+.asd-review p { margin-bottom: var(--asd-space-3); }
+.asd-review p.asd-review__text { margin-top: var(--asd-space-2); }
+.asd-review__photo { display: block; width: min(100%, 240px); margin-bottom: var(--asd-space-3); }
+.asd-review__who { font-size: var(--asd-text-sm); color: var(--asd-color-text-muted); }
+.asd-reviews__more { margin-top: var(--asd-space-3); }
+.asd-reviews__all a { display: inline-block; padding-block: 10px; }
+.asd-cartproof { margin-top: var(--asd-space-4); padding-top: var(--asd-space-3); border-top: var(--asd-border); font-size: var(--asd-text-sm); }
+.asd-cartproof .asd-rating { font-size: var(--asd-text-sm); margin-bottom: var(--asd-space-2); }
+.asd-cartproof blockquote { margin: 0; }
+.asd-cartproof cite { font-style: normal; color: var(--asd-color-text-muted); }
+@media (max-width: 559px) { #asd-cart .asd-cartproof blockquote { display: none; } #asd-cart .asd-cartproof .asd-rating { margin: 0; } }

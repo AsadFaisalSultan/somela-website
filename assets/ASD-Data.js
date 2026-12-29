@@ -24,7 +24,7 @@ window.ASD_DATA = {
     usa: true                                          // proof wanted, Q16
   },
 
-  reviews: { enabled: false, app: '' },                // turn on with Judge.me or Loox
+  reviews: { enabled: true, app: '' },                 // preview runs on sample reviews, see ASD-Reviews-Data.js
 
   offer: { freePillowcasesFromSets: 2 },
 
