@@ -1,0 +1,12 @@
+.asd-promise { background: var(--asd-color-primary); color: var(--asd-color-on-primary); }
+.asd-promise img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.asd-promise__words { padding: var(--asd-space-6) var(--asd-gutter) var(--asd-space-7); }
+.asd-promise h2 { color: var(--asd-color-on-primary); margin-bottom: var(--asd-space-4); }
+.asd-promise dl { margin-top: var(--asd-space-6); display: grid; gap: var(--asd-space-4); }
+.asd-promise dt { font: 700 1.375rem/1.3 var(--asd-font-heading); }
+.asd-promise dd { color: var(--asd-color-on-primary-muted); max-width: 52ch; }
+@media (min-width: 990px) {
+  .asd-promise { display: grid; grid-template-columns: 46fr 54fr; }
+  .asd-promise img { height: 100%; aspect-ratio: auto; min-height: 640px; }
+  .asd-promise__words { align-self: center; padding: var(--asd-space-8) max(var(--asd-gutter), calc((100vw - var(--asd-container)) / 2)) var(--asd-space-8) clamp(3rem, 6vw, 6.5rem); }
+}

@@ -1,0 +1,124 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--asd-header-h) + 16px); }
+body {
+  margin: 0;
+  background: var(--asd-color-bg);
+  color: var(--asd-color-text);
+  font: var(--asd-weight-body) var(--asd-text-base) / var(--asd-leading-body) var(--asd-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+body.asd-locked { overflow: hidden; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; }
+ul[class], ol[class] { list-style: none; margin: 0; padding: 0; }
+dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--asd-font-heading);
+  font-weight: var(--asd-weight-heading);
+  line-height: var(--asd-leading-tight);
+  letter-spacing: var(--asd-tracking-heading);
+  color: var(--asd-color-primary);
+  text-wrap: balance;
+}
+h1 { font-size: var(--asd-text-4xl); }
+h2 { font-size: var(--asd-text-3xl); }
+h3 { font-size: var(--asd-text-xl); line-height: var(--asd-leading-snug); letter-spacing: 0; }
+p { margin: 0 0 var(--asd-space-4); max-width: var(--asd-measure); text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--asd-color-primary); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+a:hover { color: var(--asd-color-primary-hover); text-decoration-thickness: 2.5px; }
+strong { font-weight: var(--asd-weight-body-strong); }
+
+:focus-visible { outline: 3px solid var(--asd-color-primary); outline-offset: 3px; }
+
+.asd-container { width: 100%; max-width: calc(var(--asd-container) + 2 * var(--asd-gutter)); margin-inline: auto; padding-inline: var(--asd-gutter); }
+.asd-hidden-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.asd-skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--asd-color-text); color: var(--asd-color-bg); }
+.asd-skip:focus { top: 12px; color: var(--asd-color-bg); }
+.asd-lead { font-size: var(--asd-text-lg); }
+.asd-muted { color: var(--asd-color-text-muted); }
+.asd-label { font-family: var(--asd-font-heading); font-weight: var(--asd-weight-label); font-size: var(--asd-text-lg); line-height: var(--asd-leading-snug); }
+
+/* Buttons */
+.asd-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0.7rem 1.75rem;
+  border: 2px solid transparent; border-radius: var(--asd-radius-control);
+  font-family: var(--asd-font-heading); font-weight: var(--asd-weight-heading); font-size: 1.3125rem; line-height: 1.15;
+  text-align: center; text-decoration: none;
+  transition: background-color var(--asd-fast), color var(--asd-fast);
+}
+.asd-btn:active { transform: translateY(1px); }
+.asd-btn--buy { background: var(--asd-color-buy); color: var(--asd-color-text); }
+.asd-btn--buy:hover { background: var(--asd-color-buy-hover); color: var(--asd-color-text); }
+.asd-btn--plain { border-color: var(--asd-color-primary); background: transparent; color: var(--asd-color-primary); }
+.asd-btn--plain:hover { background: var(--asd-color-primary); color: var(--asd-color-on-primary); }
+.asd-btn--block { width: 100%; }
+.asd-textbtn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--asd-color-primary); font-family: var(--asd-font-heading); font-weight: 700; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 0.22em; }
+.asd-textbtn:hover { text-decoration-thickness: 2.5px; }
+
+/* Woven label. Marks the better value option and nothing else. */
+.asd-tag {
+  display: inline-block; padding: 0.3rem 0.65rem;
+  background: var(--asd-color-primary); color: var(--asd-color-on-primary);
+  border-radius: var(--asd-radius-label);
+  font: 700 var(--asd-text-sm) / 1.1 var(--asd-font-heading);
+}
+
+/* Color choices. The chosen swatch folds its corner over. */
+.asd-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 420px; }
+.asd-swatch { position: relative; display: block; cursor: pointer; }
+.asd-swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.asd-swatch span { display: block; min-height: 48px; background: var(--c); border: 1px solid rgba(23, 41, 58, 0.28); transition: clip-path var(--asd-base); clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%); }
+.asd-swatch::after { content: ""; position: absolute; top: 0; right: 0; width: 18px; height: 18px; background: color-mix(in srgb, var(--c) 72%, #17293A); clip-path: polygon(0 0, 100% 100%, 0 100%); opacity: 0; transition: opacity var(--asd-fast); pointer-events: none; }
+.asd-swatch:has(:checked) span { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.asd-swatch:has(:checked)::after { opacity: 1; }
+.asd-swatch::before { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; background: var(--asd-color-primary); opacity: 0; }
+.asd-swatch:has(:checked)::before { opacity: 1; }
+.asd-swatch:hover::before { opacity: 0.4; }
+.asd-swatch:has(:checked):hover::before { opacity: 1; }
+.asd-swatch:has(:focus-visible) { outline: 3px solid var(--asd-color-primary); outline-offset: 5px; }
+
+/* Expandable rows */
+.asd-fold { border-top: var(--asd-border); }
+.asd-fold:last-of-type { border-bottom: var(--asd-border); }
+.asd-fold summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--asd-space-4);
+  min-height: 60px; padding: 0.75rem 0; cursor: pointer; list-style: none;
+  font-family: var(--asd-font-heading); font-weight: 700; font-size: 1.3125rem; line-height: 1.25; color: var(--asd-color-text);
+}
+.asd-fold summary::-webkit-details-marker { display: none; }
+.asd-fold summary::after { content: ""; flex: 0 0 18px; height: 18px; background: linear-gradient(currentColor 0 0) center / 18px 2.5px no-repeat, linear-gradient(currentColor 0 0) center / 2.5px 18px no-repeat; }
+.asd-fold[open] summary::after { background: linear-gradient(currentColor 0 0) center / 18px 2.5px no-repeat; }
+.asd-fold summary:hover { color: var(--asd-color-primary); }
+.asd-fold > div { padding-bottom: var(--asd-space-5); }
+.asd-fold ul { margin: 0 0 var(--asd-space-4); padding-left: 1.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Creased cotton beside a no-iron sheet */
+.asd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.asd-pair figure { margin: 0; }
+.asd-pair img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.asd-pair figcaption { padding-top: var(--asd-space-3); padding-right: var(--asd-space-2); line-height: 1.45; }
+.asd-pair strong { display: block; font: 900 1.375rem/1.25 var(--asd-font-heading); color: var(--asd-color-primary); }
+@media (min-width: 768px) { .asd-pair img { aspect-ratio: 16 / 10; } .asd-pair { gap: 12px; } }
+
+/* Policy pages: a plain label and answer per row */
+.asd-policy { padding-block: var(--asd-space-7) var(--asd-space-8); display: grid; gap: var(--asd-space-7); }
+.asd-policy h2 { margin-bottom: var(--asd-space-4); font-size: var(--asd-text-2xl); }
+.asd-rows > div { padding-block: var(--asd-space-4); border-top: var(--asd-border); }
+.asd-rows > div:last-child { border-bottom: var(--asd-border); }
+.asd-rows dt { font: 700 1.25rem/1.35 var(--asd-font-heading); }
+.asd-rows dd { max-width: var(--asd-measure); }
+@media (min-width: 768px) { .asd-rows > div { display: grid; grid-template-columns: 5fr 8fr; gap: var(--asd-space-5); align-items: baseline; } }
+@media (min-width: 990px) { .asd-policy { padding-block: var(--asd-space-8) var(--asd-space-9); gap: var(--asd-space-8); } }

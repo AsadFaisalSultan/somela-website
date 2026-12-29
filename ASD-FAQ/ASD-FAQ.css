@@ -1,0 +1,4 @@
+.asd-faq { padding-block: var(--asd-space-7) var(--asd-space-8); }
+.asd-faq__grid { display: grid; gap: var(--asd-space-5); }
+.asd-faq h2 { margin-bottom: var(--asd-space-3); }
+@media (min-width: 990px) { .asd-faq { padding-block: var(--asd-space-9); } .asd-faq__grid { grid-template-columns: 4fr 7fr; gap: clamp(3rem, 7vw, 7rem); } }

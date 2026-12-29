@@ -1,0 +1,4 @@
+.asd-announce { background: var(--asd-color-primary); color: var(--asd-color-on-primary); }
+.asd-announce p { max-width: none; margin: 0; padding: 0.55rem var(--asd-gutter); font: 700 var(--asd-text-sm)/1.3 var(--asd-font-heading); text-align: center; text-wrap: balance; }
+@media (max-width: 559px) { .asd-announce span { display: none; } }
+@media (min-width: 768px) { .asd-announce p { font-size: 1.0625rem; } }

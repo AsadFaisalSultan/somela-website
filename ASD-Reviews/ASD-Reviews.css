@@ -1,0 +1,4 @@
+/* Frame for the review app. The app fills [data-reviews-app] and picks up these values. */
+.asd-reviews { padding-block: var(--asd-space-8); }
+.asd-reviews h2 { margin-bottom: var(--asd-space-5); }
+.asd-reviews [data-reviews-app] { display: grid; gap: var(--asd-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   ASD DESIGN SYSTEM: SOMELA
+   Wash day. Pale sky, white cotton, ink text, laundry bluing, one yellow peg.
+
+   Rules worth knowing before you change anything
+   - Yellow (peg) is only the button that moves someone closer to buying.
+   - The 12 sheet colors are product data. They live in ASD-Data.js and only
+     appear where a sheet appears.
+   - Photos and panels have square corners. Things you press get 4px.
+   - Nothing a shopper reads is smaller than 16px.
+   Breakpoints: 560, 768, 990, 1200
+   ========================================================================== */
+
+@font-face { font-family: "Overlock"; font-weight: 700; font-display: swap; src: url("fonts/overlock-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Overlock"; font-weight: 900; font-display: swap; src: url("fonts/overlock-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 200 900; font-display: swap; src: url("fonts/literata-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  /* Color */
+  --asd-color-bg:            #FBFCFC;  /* sheet: page background */
+  --asd-color-surface:       #D8E8F2;  /* sky: alternate sections, quiet panels */
+  --asd-color-text:          #17293A;  /* ink */
+  --asd-color-text-muted:    #465766;  /* secondary text, 7:1 on sheet, 5.9:1 on sky */
+  --asd-color-primary:       #1D4A86;  /* bluing: headings, links, selected states */
+  --asd-color-primary-hover: #143664;
+  --asd-color-buy:           #F6CF4A;  /* peg: buy buttons only */
+  --asd-color-buy-hover:     #FFDD66;
+  --asd-color-border:        #B4C7D4;
+  --asd-color-border-strong: #5F7688;  /* input and choice outlines, 3:1 or better */
+  --asd-color-on-primary:    #FBFCFC;
+  --asd-color-on-primary-muted: #C9DAEA;
+  --asd-color-error:         #9B2C1F;
+  --asd-color-scrim:         rgba(23, 41, 58, 0.5);
+
+  /* Type */
+  --asd-font-heading: "Overlock", "Trebuchet MS", sans-serif;  /* 700, 900 */
+  --asd-font-body:    "Literata", Georgia, serif;              /* 400, 600 */
+  --asd-weight-body: 400;
+  --asd-weight-body-strong: 600;
+  --asd-weight-label: 700;
+  --asd-weight-heading: 900;
+
+  --asd-text-sm:   1rem;                                       /* 16, the floor */
+  --asd-text-base: 1.125rem;                                   /* 18 */
+  --asd-text-lg:   1.25rem;                                    /* 20 */
+  --asd-text-xl:   1.5rem;                                     /* 24 */
+  --asd-text-2xl:  clamp(1.625rem, 1.45rem + 0.8vw, 2rem);     /* 26 to 32 */
+  --asd-text-3xl:  clamp(2.125rem, 1.7rem + 1.9vw, 3.25rem);   /* 34 to 52 */
+  --asd-text-4xl:  clamp(2.375rem, 1.65rem + 3.1vw, 4.25rem);  /* 38 to 68 */
+
+  --asd-leading-tight: 1.06;
+  --asd-leading-snug:  1.3;
+  --asd-leading-body:  1.6;
+  --asd-tracking-heading: -0.012em;
+  --asd-measure: 58ch;
+
+  /* Space */
+  --asd-space-1: 0.25rem;
+  --asd-space-2: 0.5rem;
+  --asd-space-3: 0.75rem;
+  --asd-space-4: 1rem;
+  --asd-space-5: 1.5rem;
+  --asd-space-6: 2rem;
+  --asd-space-7: 3rem;
+  --asd-space-8: 4.5rem;
+  --asd-space-9: 7rem;
+
+  --asd-gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);             /* 16 to 40 */
+  --asd-container: 1440px;
+  --asd-container-read: 760px;
+  --asd-header-h: 68px;
+
+  /* Edges, set by what the thing is */
+  --asd-radius-media: 0;
+  --asd-radius-panel: 0;
+  --asd-radius-control: 4px;
+  --asd-radius-label: 2px;
+  --asd-border: 1px solid var(--asd-color-border);
+  --asd-border-control: 1.5px solid var(--asd-color-border-strong);
+
+  --asd-shadow: 0 2px 10px rgba(23, 41, 58, 0.12);
+
+  --asd-ease: cubic-bezier(0.2, 0, 0.1, 1);
+  --asd-fast: 140ms var(--asd-ease);
+  --asd-base: 240ms var(--asd-ease);
+
+  --asd-z-sticky: 20;
+  --asd-z-header: 30;
+  --asd-z-drawer: 50;
+}
+@media (min-width: 990px) { :root { --asd-header-h: 80px; } }

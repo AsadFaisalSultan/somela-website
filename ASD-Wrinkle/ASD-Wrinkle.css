@@ -1,0 +1,7 @@
+.asd-wrinkle { background: var(--asd-color-surface); padding-block: var(--asd-space-7); }
+.asd-wrinkle__head { margin-bottom: var(--asd-space-5); }
+.asd-wrinkle__head h2 { margin-bottom: var(--asd-space-3); }
+@media (min-width: 990px) {
+  .asd-wrinkle { padding-block: var(--asd-space-8); }
+  .asd-wrinkle__head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--asd-space-7); align-items: end; }
+}

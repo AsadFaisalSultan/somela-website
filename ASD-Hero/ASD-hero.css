@@ -1,0 +1,10 @@
+.asd-hero { background: var(--asd-color-surface); }
+.asd-hero__photo { width: 100%; height: clamp(230px, 41svh, 420px); object-fit: cover; object-position: 50% 22%; }
+.asd-hero__words { display: grid; gap: var(--asd-space-4); padding-block: var(--asd-space-5) var(--asd-space-6); }
+.asd-hero__buy .asd-btn { width: 100%; margin-top: var(--asd-space-1); }
+@media (min-width: 560px) { .asd-hero__buy .asd-btn { width: auto; } }
+@media (min-width: 990px) {
+  .asd-hero__photo { height: clamp(300px, calc(100svh - 440px), 720px); object-position: 50% 6%; }
+  .asd-hero__words { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--asd-space-7); align-items: end; padding-block: var(--asd-space-7) 3.5rem; }
+  .asd-hero h1 span { display: block; }
+}
